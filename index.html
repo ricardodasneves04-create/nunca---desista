@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#6336d9">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nunca Desista</title>
+<style>
+*{box-sizing:border-box}
+:root{--purple:#6336d9;--purple2:#8b5cf6;--bg:#f7f6fb;--text:#17151f;--muted:#77727f;--card:#fff;--green:#27b56b;--yellow:#ffbf24;--pink:#ef4f86}
+body{margin:0;background:#ddd;font-family:Arial,sans-serif;color:var(--text)}
+button,input{font:inherit}button{cursor:pointer}
+#app{max-width:430px;min-height:100vh;margin:auto;background:var(--bg);position:relative;overflow:hidden}
+.screen{display:none;min-height:100vh;padding:22px 18px 88px}.screen.active{display:block}
+@keyframes fade{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+.screen.active{animation:fade .2s ease}
+.splash{color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;padding:35px 24px 40px;min-height:100vh;background:radial-gradient(circle at 78% 22%,#ffd86b 0 5%,transparent 6%),linear-gradient(160deg,#342052,#74506d 55%,#151522);position:relative}
+.splash:before{content:"";position:absolute;left:-15%;right:-15%;bottom:24%;height:25%;background:#171625;transform:rotate(-7deg);opacity:.9}
+.splash-content{position:relative;z-index:2}.badge{display:inline-block;padding:7px 12px;border:1px solid #ffffff35;background:#ffffff18;border-radius:30px;font-size:12px;margin-bottom:18px}
+.splash h1{font-size:48px;line-height:.98;font-style:italic;letter-spacing:-2px;margin:0 0 12px}.splash h1 span{color:#ffc62d}
+.splash p{font-size:16px;line-height:1.5;margin:0 auto 26px;max-width:290px}
+.primary{width:100%;border:0;border-radius:15px;background:var(--yellow);padding:16px 15px;font-weight:bold;box-shadow:0 8px 20px #0005}.ghost{border:0;background:transparent;color:inherit;padding:13px;width:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.top h2{font-size:21px;margin:0}.small{font-size:13px;color:var(--muted)}
+.home-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.home-greeting h2{font-size:21px;margin:0 0 5px}.home-greeting p{margin:0;color:var(--muted);font-size:13px}.bell,.back{width:42px;height:42px;border:0;background:#fff;border-radius:50%;box-shadow:0 3px 12px #0000000d}
+.hero{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 25px #6336d933;margin-bottom:18px}.hero h3{margin:8px 0;font-size:18px}.hero p{margin:0;line-height:1.45;font-size:14px}.hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.hero-icon{font-size:42px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px}.section-title h3{margin:0;font-size:17px}.section-title button{border:0;background:none;color:var(--purple);font-weight:bold;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;border:1px solid #eee;border-radius:15px;padding:14px;text-align:left;font-weight:bold;box-shadow:0 3px 12px #00000008;min-height:112px}.tile .icon{width:42px;height:42px;border-radius:13px;background:#f0eaff;display:grid;place-items:center;font-size:23px;margin-bottom:8px}.tile small{display:block;color:var(--muted);font-weight:normal;margin-top:4px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 16px #0000000b;margin-bottom:12px}.quick{display:flex;align-items:center;gap:12px}.quick-icon{width:44px;height:44px;border-radius:14px;background:#e9f8ef;display:grid;place-items:center;font-size:22px}.quick-main{flex:1}.quick-main strong{display:block;font-size:14px}.quick-main span{font-size:12px;color:var(--muted)}.progress{height:8px;background:#ebe7f0;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--green);border-radius:20px}
+.add{border:0;width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font-size:27px}.goal-summary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-radius:20px;padding:18px;margin-bottom:16px}.goal-summary h3{margin:0 0 5px;font-size:18px}.goal-summary p{margin:0;font-size:13px;opacity:.9}.goal-summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.goal-total{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:5px solid #ffffff55;background:#ffffff20;font-weight:bold}
+.goal-list{display:grid;gap:12px}.goal-card{display:flex;gap:12px;align-items:center;padding:15px;border-radius:17px;background:#fff;box-shadow:0 4px 16px #0000000b}.goal-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;background:#f0eaff;display:grid;place-items:center;font-size:23px}.goal-main{min-width:0;flex:1}.goal-main strong{display:block;font-size:15px;margin-bottom:3px}.goal-main .desc{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goal-bar{height:7px;background:#ebe7f0;border-radius:20px;overflow:hidden;margin-top:9px}.goal-bar span{display:block;height:100%;background:var(--purple);border-radius:20px}.goal-percent{font-size:12px;font-weight:bold}.goal-actions{display:flex;gap:5px;margin-top:8px}.goal-actions button{border:0;background:#f5f1fb;color:var(--purple);border-radius:8px;padding:5px 7px;font-size:11px}.empty{text-align:center;padding:30px;color:var(--muted)}
+.quote{background:linear-gradient(135deg,#3a4359,#171c29);color:#fff;padding:20px}.quote p{font-size:20px;font-weight:bold;line-height:1.4;margin:8px 0}
+.story{display:flex;gap:12px;align-items:center}.story-icon{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#342052,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:28px;flex:0 0 62px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;background:#fff;border-radius:14px;padding:14px 7px;box-shadow:0 3px 12px #00000008}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.habit{display:flex;align-items:center;gap:11px}.check{width:32px;height:32px;border-radius:50%;border:2px solid #ddd;background:#fff;display:grid;place-items:center;color:#fff}.check.done{background:var(--green);border-color:var(--green)}.habit-main{flex:1}.habit-main strong{display:block}.habit-main small{color:var(--muted)}.streak{font-size:11px;color:var(--purple);font-weight:bold}
+.profile-head{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:12px}.avatar{width:65px;height:65px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:30px}.profile-head h2{margin:0 0 4px}.profile-head p{margin:0;font-size:12px;opacity:.9}
+.setting{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #eee}.setting:last-child{border:0}.setting span{color:var(--muted);font-size:12px}.switch{width:46px;height:26px;border:0;border-radius:30px;background:#ddd;padding:3px}.switch i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:var(--purple)}.switch.on i{transform:translateX(20px)}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20}.modal.show{display:flex}.sheet{width:min(430px,100%);background:#fff;border-radius:24px 24px 0 0;padding:20px}.sheet h3{margin-top:0}.sheet input{width:100%;border:1px solid #ddd;border-radius:12px;padding:13px;margin:7px 0}.sheet .row{display:flex;gap:8px}.sheet .row button{flex:1}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:74px;background:#fff;border-top:1px solid #eee;display:flex;z-index:10}nav button{flex:1;border:0;background:none;color:#777;font-size:11px}nav button b{display:block;font-size:21px;margin-bottom:3px}nav button.active{color:var(--purple)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="splash" class="screen active splash">
+ <div class="splash-content">
+  <div class="badge">✨ Seu novo começo começa hoje</div>
+  <h1>Nunca <span>Desista</span></h1>
+  <p>Um passo de cada vez.<br>Pequenas atitudes, grandes conquistas.</p>
+  <button class="primary" onclick="enterApp()">Começar minha jornada 🚀</button>
+  <button class="ghost" onclick="enterApp()">Já tenho uma conta · Entrar</button>
+ </div>
+</section>
+
+<section id="home" class="screen">
+ <div class="home-top"><div class="home-greeting"><h2>Bom dia, Ricardinho! 👋</h2><p>Lembre-se: você é mais forte do que imagina.</p></div><button class="bell" onclick="notify()">🔔</button></div>
+ <div class="hero"><div class="hero-row"><div><span style="font-size:12px;opacity:.85">✨ CONSELHO DO DIA</span><h3 id="homeQuote">Não desista por causa de um dia difícil.</h3><p>Grandes conquistas começam com pequenos passos.</p></div><div class="hero-icon">💜</div></div></div>
+ <div class="section-title"><h3>O que você quer fazer hoje?</h3></div>
+ <div class="grid">
+  <button class="tile" onclick="show('objetivos')"><span class="icon">🎯</span>Meus Objetivos<small>Planos e sonhos</small></button>
+  <button class="tile" onclick="show('conselho')"><span class="icon">⭐</span>Conselho do Dia<small>Uma mensagem para você</small></button>
+  <button class="tile" onclick="show('progresso')"><span class="icon">📈</span>Meu Progresso<small>Acompanhe sua evolução</small></button>
+  <button class="tile" onclick="show('habitos')"><span class="icon">✅</span>Hábitos<small>Continue sua sequência</small></button>
+  <button class="tile" onclick="show('historias')"><span class="icon">📖</span>Histórias<small>Inspire-se e continue</small></button>
+  <button class="tile" onclick="show('ajuda')"><span class="icon">❤️</span>Ajuda<small>Você não está sozinho</small></button>
+ </div>
+ <div class="section-title"><h3>Seu progresso</h3><button onclick="show('progresso')">Ver tudo ›</button></div>
+ <div class="card quick"><div class="quick-icon">🔥</div><div class="quick-main"><strong>Você está indo bem!</strong><span>Continue com suas pequenas ações todos os dias.</span><div class="progress"><span id="homeProgress" style="width:65%"></span></div></div><b id="homeProgressText">65%</b></div>
+ <div class="card quick"><div class="quick-icon">✅</div><div class="quick-main"><strong>Hábitos de hoje</strong><span>Marque seus hábitos e mantenha o foco.</span></div><button class="add" style="width:38px;height:38px;font-size:20px" onclick="show('habitos')">›</button></div>
+</section>
+
+<section id="objetivos" class="screen">
+ <div class="top"><div><h2>Meus Objetivos</h2><p class="small" style="margin:3px 0">Sonhos + Planos + Ação = Realização</p></div><button class="add" onclick="openGoal()">+</button></div>
+ <div class="goal-summary"><div class="goal-summary-row"><div><h3>Continue acreditando em você 💜</h3><p>Pequenos avanços todos os dias levam você mais perto dos seus sonhos.</p></div><div class="goal-total" id="goalAverage">0%</div></div></div>
+ <div class="section-title"><h3>Seus objetivos</h3><span class="small" id="goalCount"></span></div>
+ <div id="goals" class="goal-list"></div>
+</section>
+
+<section id="conselho" class="screen">
+ <div class="top"><button class="back" onclick="show('home')">‹</button><h2 style="flex:1;text-align:center">Conselho do Dia</h2><span style="width:42px"></span></div>
+ <div class="quote"><span>✨ Um lembrete para hoje</span><p id="bigQuote">Você não precisa ser perfeito. Só precisa continuar.</p><div style="text-align:center;opacity:.7">• • •</div></div>
+ <div class="section-title"><h3>Todos os conselhos</h3></div>
+ <div id="quotes"></div>
+</section>
+
+<section id="progresso" class="screen">
+ <div class="top"><button class="back" onclick="show('home')">‹</button><h2 style="flex:1;text-align:center">Meu Progresso</h2><span style="width:42px"></span></div>
+ <div class="hero"><h3>Você está indo bem! 🏆</h3><p>Pequenas ações diárias constroem grandes conquistas.</p></div>
+ <div class="stat-grid"><div class="stat"><b id="focusDays">6</b><span>Dias de foco</span></div><div class="stat"><b id="goalStat">4</b><span>Objetivos</span></div><div class="stat"><b id="habitStat">4</b><span>Hábitos</span></div></div>
+ <div class="card" style="text-align:center;margin-top:12px"><div style="font-size:38px;font-weight:bold;color:var(--purple)" id="progressCircle">65%</div><b>Progresso geral</b><p class="small">Continue assim! Você já chegou longe.</p></div>
+</section>
+
+<section id="habitos" class="screen">
+ <div class="top"><div><h2>Hábitos</h2><p class="small">Pequenas ações, todos os dias.</p></div><button class="add" onclick="openHabit()">+</button></div>
+ <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><button class="tile" style="min-height:50px;text-align:center;padding:10px" onclick="renderHabits()">Todos</button><button class="tile" style="min-height:50px;text-align:center;padding:10px">Ativos</button><button class="tile" style="min-height:50px;text-align:center;padding:10px">Concluídos</button></div>
+ <div id="habitsList"></div>
+</section>
+
+<section id="historias" class="screen">
+ <div class="top"><button class="back" onclick="show('home')">‹</button><h2 style="flex:1;text-align:center">Histórias Inspiradoras</h2><span style="width:42px"></span></div>
+ <div class="card story"><div class="story-icon">🌟</div><div><b>Histórias de superação</b><p class="small">Pessoas que enfrentaram dificuldades e continuaram acreditando.</p></div></div>
+ <div class="card story"><div class="story-icon">💪</div><div><b>Um passo de cada vez</b><p class="small">Você não precisa mudar tudo hoje. Comece com uma pequena ação.</p></div></div>
+ <div class="card story"><div class="story-icon">🔥</div><div><b>Continue mesmo nos dias difíceis</b><p class="small">Persistência transforma pequenos esforços em grandes resultados.</p></div></div>
+</section>
+
+<section id="ajuda" class="screen">
+ <div class="top"><button class="back" onclick="show('home')">‹</button><h2 style="flex:1;text-align:center">Ajuda</h2><span style="width:42px"></span></div>
+ <div class="card" style="background:#ffe8f0"><b>❤️ Você não está sozinho!</b><p class="small">Se estiver passando por um momento difícil, conversar com alguém de confiança pode ajudar.</p></div>
+ <div class="card"><b>💬 Precisa conversar?</b><p class="small">Fale com uma pessoa em quem você confia, como um familiar, amigo ou professor.</p></div>
+ <div class="card"><b>🧭 Outros recursos</b><p class="small">Procure serviços de apoio da sua região quando precisar de ajuda especializada.</p></div>
+</section>
+
+<section id="perfil" class="screen">
+ <div class="top"><h2>Perfil</h2><button class="bell" onclick="show('config')">⚙️</button></div>
+ <div class="profile-head"><div class="avatar">🙂</div><div><h2>Ricardinho</h2><p>Acredite, lute e conquiste.</p></div></div>
+ <div class="stat-grid"><div class="stat"><b id="profileGoals">4</b><span>Objetivos</span></div><div class="stat"><b id="profileHabits">4</b><span>Hábitos</span></div><div class="stat"><b id="profileFocus">6</b><span>Dias de foco</span></div></div>
+ <div class="card" style="margin-top:12px"><div class="setting"><div>👤 Minhas informações<span>Nome e preferências</span></div><b>›</b></div><div class="setting"><div>🔔 Notificações<span>Receber lembretes</span></div><button class="switch on" onclick="toggleSwitch(this)"><i></i></button></div><div class="setting" onclick="show('config')"><div>⚙️ Configurações<span>Tema e preferências</span></div><b>›</b></div></div>
+</section>
+
+<section id="config" class="screen">
+ <div class="top"><button class="back" onclick="show('perfil')">‹</button><h2 style="flex:1;text-align:center">Configurações</h2><span style="width:42px"></span></div>
+ <div class="card"><h3 style="margin-top:0">Tema</h3><div class="setting"><div>☀️ Claro<span>Aparência clara</span></div><button class="switch on" id="themeSwitch" onclick="toggleTheme()"><i></i></button></div><div class="setting"><div>🔔 Lembrete do dia<span>Mensagem motivacional</span></div><button class="switch on" onclick="toggleSwitch(this)"><i></i></button></div><div class="setting"><div>✅ Lembrete de hábitos<span>Manter sua sequência</span></div><button class="switch on" onclick="toggleSwitch(this)"><i></i></button></div></div>
+ <div class="card"><h3 style="margin-top:0">Sobre</h3><p class="small">Nunca Desista v1.0</p><p class="small">Feito com ❤️ para transformar pequenos passos em grandes conquistas.</p></div>
+</section>
+
+<nav id="nav" style="display:none">
+ <button data-nav="home" onclick="show('home')"><b>⌂</b>Início</button>
+ <button data-nav="objetivos" onclick="show('objetivos')"><b>🎯</b>Objetivos</button>
+ <button data-nav="progresso" onclick="show('progresso')"><b>📈</b>Progresso</button>
+ <button data-nav="perfil" onclick="show('perfil')"><b>♙</b>Perfil</button>
+</nav>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const KEY='nunca_desista_v2';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ goals:[
+  {name:'Terminar os estudos',desc:'Me dedicar todos os dias para me formar.',p:70,icon:'📚'},
+  {name:'Conseguir um emprego',desc:'Conquistar minha independência financeira.',p:40,icon:'💼'},
+  {name:'Melhorar minha saúde',desc:'Cuidar do meu corpo e da minha mente.',p:60,icon:'❤️'},
+  {name:'Viajar o mundo',desc:'Explorar lugares e viver novas experiências.',p:15,icon:'✈️'}
+ ],
+ habits:[
+  {name:'Estudar 1 hora por dia',time:'09:00',done:false,streak:7},
+  {name:'Treinar',time:'07:00',done:false,streak:5},
+  {name:'Ler 10 páginas',time:'21:00',done:false,streak:3},
+  {name:'Meditar',time:'20:30',done:false,streak:2}
+ ],
+ focus:6
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function enterApp(){show('home')}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id)?.classList.add('active');
+ const nav=document.getElementById('nav'); nav.style.display=id==='splash'||id==='config'||id==='conselho'||id==='historias'||id==='ajuda'?'none':'flex';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
+ if(id==='objetivos')renderGoals(); if(id==='habitos')renderHabits(); if(id==='progresso')updateProgress(); if(id==='perfil')updateProfile();
+ window.scrollTo(0,0);
+}
+function notify(){alert('🔔 Você está em dia! Continue sua jornada.')}
+const quotes=[
+ 'Você não precisa ser perfeito. Só precisa continuar.',
+ 'Cada pequeno passo conta quando você não desiste.',
+ 'Seu esforço de hoje pode mudar o seu amanhã.',
+ 'Acredite em você, até nos dias em que ninguém mais acreditar.'
+];
+function renderQuotes(){document.getElementById('quotes').innerHTML=quotes.map((q,i)=>`<div class="card"><b>“${q}”</b><span class="small" style="display:block;margin-top:6px">Mensagem ${i+1}</span></div>`).join('')}
+function avgGoals(){return state.goals.length?Math.round(state.goals.reduce((a,g)=>a+(g.p||0),0)/state.goals.length):0}
+function renderGoals(){
+ const box=document.getElementById('goals');
+ if(!state.goals.length)box.innerHTML='<div class="empty">🎯<br><b>Nenhum objetivo ainda.</b><br>Toque no + para criar seu primeiro objetivo.</div>';
+ else box.innerHTML=state.goals.map((g,i)=>`<div class="goal-card"><div class="goal-icon">${g.icon||'🎯'}</div><div class="goal-main"><strong>${esc(g.name)}</strong><span class="desc">${esc(g.desc||'Meu objetivo')}</span><div class="goal-bar"><span style="width:${g.p}%"></span></div><div class="goal-actions"><button onclick="changeGoal(${i},-10)">−10%</button><button onclick="changeGoal(${i},10)">+10%</button><button onclick="removeGoal(${i})">Excluir</button></div></div><span class="goal-percent">${g.p}%</span></div>`).join('');
+ document.getElementById('goalAverage').textContent=avgGoals()+'%';
+ document.getElementById('goalCount').textContent=state.goals.length+(state.goals.length===1?' objetivo':' objetivos');
+}
+function openGoal(){
+ openModal(`<h3>🎯 Novo objetivo</h3><input id="gName" placeholder="Ex.: Comprar minha casa"><input id="gDesc" placeholder="O que você quer conquistar?"><input id="gIcon" placeholder="Emoji (opcional)" maxlength="2"><div class="row"><button class="ghost" onclick="closeModal()">Cancelar</button><button class="primary" onclick="addGoal()">Adicionar</button></div>`);
+}
+function addGoal(){const name=document.getElementById('gName').value.trim();if(!name)return alert('Digite um objetivo.');state.goals.push({name,desc:document.getElementById('gDesc').value.trim()||'Meu novo objetivo',p:0,icon:document.getElementById('gIcon').value.trim()||'🎯'});save();closeModal();renderGoals();updateProgress()}
+function changeGoal(i,n){state.goals[i].p=Math.max(0,Math.min(100,state.goals[i].p+n));save();renderGoals();updateProgress()}
+function removeGoal(i){if(confirm('Excluir este objetivo?')){state.goals.splice(i,1);save();renderGoals();updateProgress()}}
+function renderHabits(){
+ const box=document.getElementById('habitsList');
+ box.innerHTML=state.habits.map((h,i)=>`<div class="card habit"><button class="check ${h.done?'done':''}" onclick="toggleHabit(${i})">${h.done?'✓':''}</button><div class="habit-main"><strong>${esc(h.name)}</strong><small>🕘 ${esc(h.time)}</small></div><span class="streak">${h.streak} dias</span><button style="border:0;background:none;color:#999" onclick="removeHabit(${i})">⋮</button></div>`).join('');
+}
+function openHabit(){openModal(`<h3>✅ Novo hábito</h3><input id="hName" placeholder="Ex.: Beber água"><input id="hTime" placeholder="Horário (ex.: 08:00)"><div class="row"><button class="ghost" onclick="closeModal()">Cancelar</button><button class="primary" onclick="addHabit()">Adicionar</button></div>`)}
+function addHabit(){const name=document.getElementById('hName').value.trim();if(!name)return alert('Digite um hábito.');state.habits.push({name,time:document.getElementById('hTime').value.trim()||'08:00',done:false,streak:0});save();closeModal();renderHabits();updateProgress()}
+function toggleHabit(i){state.habits[i].done=!state.habits[i].done;if(state.habits[i].done)state.habits[i].streak++;save();renderHabits();updateProgress()}
+function removeHabit(i){if(confirm('Excluir este hábito?')){state.habits.splice(i,1);save();renderHabits();updateProgress()}}
+function updateProgress(){
+ const ga=avgGoals(), hd=state.habits.length?Math.round(state.habits.filter(h=>h.done).length/state.habits.length*100):0;
+ const total=Math.round(ga*.7+hd*.3);
+ document.getElementById('homeProgress').style.width=total+'%';document.getElementById('homeProgressText').textContent=total+'%';
+ document.getElementById('progressCircle').textContent=total+'%';
+ document.getElementById('goalStat').textContent=state.goals.length;document.getElementById('habitStat').textContent=state.habits.length;
+ document.getElementById('focusDays').textContent=state.focus;
+}
+function updateProfile(){document.getElementById('profileGoals').textContent=state.goals.length;document.getElementById('profileHabits').textContent=state.habits.length;document.getElementById('profileFocus').textContent=state.focus}
+function toggleSwitch(el){el.classList.toggle('on')}
+function toggleTheme(){
+ const dark=document.body.dataset.dark==='1';document.body.dataset.dark=dark?'0':'1';
+ if(!dark){document.documentElement.style.setProperty('--bg','#15131c');document.documentElement.style.setProperty('--text','#f7f5fa');document.documentElement.style.setProperty('--muted','#b7b1bf');document.documentElement.style.setProperty('--card','#24212d')}else{document.documentElement.style.setProperty('--bg','#f7f6fb');document.documentElement.style.setProperty('--text','#17151f');document.documentElement.style.setProperty('--muted','#77727f');document.documentElement.style.setProperty('--card','#fff')}
+}
+function openModal(content){document.getElementById('sheet').innerHTML=content;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+renderQuotes();renderGoals();renderHabits();updateProgress();updateProfile();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
